@@ -26,14 +26,14 @@ jobs:
 
       - name: Generate browser config.js
         env:
-          PDB_API_URL: https://script.google.com/macros/s/AKfycbzkbhs987hXcOBZus7rKwOnK851PRVegbMOIcfcwscxMvTHXTQXVHQufOYolae1qlV_ZQ/exec
+          PDB_API_URL: https://script.google.com/macros/s/AKfycbxMSVBbDDEDZgZrUQqwfZTlT-thp5xWITrjwLz5enhSyiyrTX4BINKDL2G7G4IQl8GjwQ/exec
           PDB_SHEET_HABITS: Sheet1
           PDB_SHEET_LOG: Monthly Log
         run: |
           node -e '
             const fs = require("fs");
             const cfg = {
-              API_URL: process.env.PDB_API_URL || "",
+              API_URL: process.env.PDB_API_URL || "https://script.google.com/macros/s/AKfycbxMSVBbDDEDZgZrUQqwfZTlT-thp5xWITrjwLz5enhSyiyrTX4BINKDL2G7G4IQl8GjwQ/exec",
               DEFAULT_TITLE: "Habit Studio",
               SHEET_HABITS: process.env.PDB_SHEET_HABITS || "Sheet1",
               SHEET_LOG: process.env.PDB_SHEET_LOG || "Monthly Log"

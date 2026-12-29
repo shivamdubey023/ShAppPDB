@@ -1,3 +1,3 @@
 window.PDB_CONFIG = {
-  API_URL: "https://script.google.com/macros/s/AKfycbyeClZnYqg4L4JoDJzT9kw_NiOVgwYGB34NfuD4zsH2h4J_1tT3M71386NydAcm00_3wg/exec",
+  API_URL: "https://script.google.com/macros/s/AKfycbxMSVBbDDEDZgZrUQqwfZTlT-thp5xWITrjwLz5enhSyiyrTX4BINKDL2G7G4IQl8GjwQ/exec",
 };
