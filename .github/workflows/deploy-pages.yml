@@ -24,7 +24,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Generate browser config.js
+      - name: Inject browser config into index.html
         env:
           PDB_API_URL: https://script.google.com/macros/s/AKfycbzkbhs987hXcOBZus7rKwOnK851PRVegbMOIcfcwscxMvTHXTQXVHQufOYolae1qlV_ZQ/exec
           PDB_SHEET_HABITS: Sheet1
@@ -33,12 +33,19 @@ jobs:
           node -e '
             const fs = require("fs");
             const cfg = {
-              API_URL: process.env.PDB_API_URL || "https://script.google.com/macros/s/AKfycbzkbhs987hXcOBZus7rKwOnK851PRVegbMOIcfcwscxMvTHXTQXVHQufOYolae1qlV_ZQ/exec",
+              API_URL: process.env.PDB_API_URL || "",
               DEFAULT_TITLE: "Habit Studio",
               SHEET_HABITS: process.env.PDB_SHEET_HABITS || "Sheet1",
               SHEET_LOG: process.env.PDB_SHEET_LOG || "Monthly Log"
             };
-            fs.writeFileSync("config.js", "window.PDB_CONFIG = " + JSON.stringify(cfg, null, 2) + ";\n");
+            const htmlPath = "index.html";
+            const configTag = "<script src=\"./config.js\"></script>";
+            let html = fs.readFileSync(htmlPath, "utf8");
+            if (!html.includes(configTag)) {
+              throw new Error("Expected config.js script tag was not found in index.html.");
+            }
+            html = html.replace(configTag, `<script>window.PDB_CONFIG = ${JSON.stringify(cfg)};</script>`);
+            fs.writeFileSync(htmlPath, html);
           '
 
       - name: Setup Pages
