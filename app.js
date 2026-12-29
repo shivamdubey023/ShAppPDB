@@ -4,6 +4,7 @@ const STORAGE_TITLE_KEY = "pdb_user_title";
 
 const el = {
   title: document.getElementById("pageTitle"),
+  clock: document.getElementById("currentTime"),
   dot: document.getElementById("statusDot"),
   status: document.getElementById("statusText"),
   kpiAvg: document.getElementById("kpiAvg"),
@@ -56,6 +57,18 @@ function setStatus(state, text) {
   el.dot.className = `dot ${state}`;
   el.status.textContent = text;
 }
+
+function updateClock() {
+  const now = new Date();
+  el.clock.textContent = new Intl.DateTimeFormat(undefined, {
+    hour: "numeric",
+    minute: "2-digit",
+  }).format(now);
+  el.clock.dateTime = now.toISOString();
+}
+
+updateClock();
+setInterval(updateClock, 30_000);
 
 function setControlsDisabled(disabled) {
   const noUrl = !getApiUrl();

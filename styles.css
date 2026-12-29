@@ -42,10 +42,30 @@ body {
   margin-bottom: 20px;
 }
 
+.brand {
+  flex: 1;
+  min-width: 0;
+}
+
+.brand-heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
 .brand h1 {
   margin: 0;
   font-size: 1.65rem;
   letter-spacing: -0.02em;
+}
+
+.clock {
+  flex: none;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .status-row {
@@ -382,6 +402,10 @@ dialog {
 
   .topbar {
     align-items: flex-start;
+  }
+
+  .brand {
+    width: 100%;
   }
 
   .toolbar {
