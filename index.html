@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Habit Studio</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <h1 id="pageTitle">Habit Studio</h1>
+        <div class="status-row">
+          <span id="statusDot" class="dot"></span>
+          <span id="statusText">Ready</span>
+        </div>
+      </div>
+      <div class="toolbar">
+        <button id="connectBtn" type="button" class="btn">Sheet Link</button>
+        <button id="refreshBtn" type="button" class="btn">Sync</button>
+        <button id="resetBtn" type="button" class="btn ghost-danger">Archive Week</button>
+      </div>
+    </header>
+
+    <section class="kpis">
+      <div class="kpi">
+        <div class="label">Weekly Average</div>
+        <div id="kpiAvg" class="value">0%</div>
+        <div class="progress-track"><div id="overallBar" class="progress-fill"></div></div>
+      </div>
+      <div class="kpi">
+        <div class="label">Today's Progress</div>
+        <div id="kpiToday" class="value">0 / 0</div>
+        <div id="todaySub" class="status-row" style="margin-top:6px;">—</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Completed Habits</div>
+        <div id="kpiDone" class="value">0</div>
+        <div class="status-row" style="margin-top:6px;">7/7 days done</div>
+      </div>
+    </section>
+
+    <form id="addHabitForm" class="quick-add">
+      <input id="habitInput" class="input" type="text" placeholder="Add a habit (e.g., 20m Reading, Hydration 3L)" maxlength="100" required />
+      <button type="submit" class="btn primary">+ Add</button>
+    </form>
+
+    <section class="card">
+      <div id="grid" class="table-scroll">
+        <div class="empty-state">Connect your Google Apps Script /exec URL to load your checklist.</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Habit Editor Drawer (replaces browser prompts) -->
+  <div id="drawerBackdrop" class="backdrop" aria-hidden="true">
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div class="drawer-head">
+        <h2 id="drawerTitle">Edit Habit</h2>
+        <button id="closeDrawerBtn" type="button" class="btn sm">Esc</button>
+      </div>
+
+      <label class="field">
+        <span>Habit Name</span>
+        <input id="editHabitName" class="input" type="text" maxlength="100" />
+      </label>
+
+      <div class="field">
+        <span>Weekly Ticks (Mon–Sun)</span>
+        <div id="drawerDays" class="day-chips"></div>
+      </div>
+
+      <div class="drawer-footer">
+        <button id="deleteHabitBtn" type="button" class="btn ghost-danger">Delete Habit</button>
+        <button id="saveHabitBtn" type="button" class="btn primary">Save Changes</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Connection Modal -->
+  <dialog id="setupDialog" style="border:1px solid var(--border);border-radius:14px;background:var(--surface);color:var(--text);padding:20px;max-width:460px;width:calc(100% - 32px);">
+    <form id="setupForm" method="dialog" style="display:flex;flex-direction:column;gap:12px;">
+      <h2 style="margin:0;font-size:1.15rem;">Connect Google Sheet</h2>
+      <label class="field">
+        <span>Workspace Title</span>
+        <input id="titleInput" class="input" type="text" required />
+      </label>
+      <label class="field">
+        <span>Apps Script Web App URL (/exec)</span>
+        <input id="apiUrlInput" class="input" type="url" placeholder="https://script.google.com/macros/s/.../exec" required />
+      </label>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
+        <button id="cancelSetupBtn" type="button" class="btn">Cancel</button>
+        <button type="submit" class="btn primary">Save & Load</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
