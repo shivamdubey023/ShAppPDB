@@ -1,6 +1,3 @@
 window.PDB_CONFIG = {
-  API_URL: "https://script.google.com/macros/s/AKfycbzkbhs987hXcOBZus7rKwOnK851PRVegbMOIcfcwscxMvTHXTQXVHQufOYolae1qlV_ZQ/exec",
-  DEFAULT_TITLE: "Habit Studio",
-  SHEET_HABITS: "Sheet1",
-  SHEET_LOG: "Monthly Log",
+  API_URL: "https://script.google.com/macros/s/AKfycbyeClZnYqg4L4JoDJzT9kw_NiOVgwYGB34NfuD4zsH2h4J_1tT3M71386NydAcm00_3wg/exec",
 };
