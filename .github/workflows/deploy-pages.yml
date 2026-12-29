@@ -26,9 +26,9 @@ jobs:
 
       - name: Generate browser config.js
         env:
-          PDB_API_URL: ${{ secrets.PDB_API_URL }}
-          PDB_SHEET_HABITS: ${{ secrets.PDB_SHEET_HABITS }}
-          PDB_SHEET_LOG: ${{ secrets.PDB_SHEET_LOG }}
+          PDB_API_URL: https://script.google.com/macros/s/AKfycbzkbhs987hXcOBZus7rKwOnK851PRVegbMOIcfcwscxMvTHXTQXVHQufOYolae1qlV_ZQ/exec
+          PDB_SHEET_HABITS: Sheet1
+          PDB_SHEET_LOG: Monthly Log
         run: |
           node -e '
             const fs = require("fs");
