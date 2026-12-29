@@ -1,0 +1,54 @@
+name: Deploy ShAppPDB to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: Shreya
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Generate browser config.js
+        env:
+          PDB_API_URL: ${{ secrets.PDB_API_URL }}
+          PDB_SHEET_HABITS: ${{ secrets.PDB_SHEET_HABITS }}
+          PDB_SHEET_LOG: ${{ secrets.PDB_SHEET_LOG }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const cfg = {
+              API_URL: process.env.PDB_API_URL || "",
+              DEFAULT_TITLE: "Habit Studio",
+              SHEET_HABITS: process.env.PDB_SHEET_HABITS || "Sheet1",
+              SHEET_LOG: process.env.PDB_SHEET_LOG || "Monthly Log"
+            };
+            fs.writeFileSync("config.js", "window.PDB_CONFIG = " + JSON.stringify(cfg, null, 2) + ";\n");
+          '
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
